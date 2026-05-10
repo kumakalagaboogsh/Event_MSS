@@ -306,10 +306,10 @@
 
     .participant-modal {
       width: min(780px, 100%);
-      background: linear-gradient(180deg, #ffffff 0%, #f6f9ff 100%);
-      border: 1px solid #d8e2f1;
+      background: linear-gradient(180deg, #ffffff 0%, #f5f5f5 100%);
+      border: 1px solid #d7d7d7;
       border-radius: 22px;
-      box-shadow: 0 22px 52px rgba(16, 37, 72, .24);
+      box-shadow: 0 22px 52px rgba(0, 0, 0, .24);
       overflow: hidden;
     }
 
@@ -319,9 +319,9 @@
       align-items: flex-start;
       gap: 14px;
       padding: 18px 20px 16px;
-      background: linear-gradient(135deg, #163f7d 0%, #1f4f95 58%, #2f67b3 100%);
+      background: linear-gradient(135deg, #111111 0%, #1f1f1f 58%, #2c2c2c 100%);
       color: #fff;
-      border-bottom: 1px solid rgba(255, 255, 255, .16);
+      border-bottom: 1px solid rgba(255, 255, 255, .12);
     }
 
     .modal-head-main {
@@ -367,17 +367,17 @@
       letter-spacing: .4px;
       text-transform: uppercase;
       font-weight: 800;
-      background: rgba(255, 255, 255, .18);
-      border: 1px solid rgba(255, 255, 255, .25);
+      background: rgba(255, 255, 255, .12);
+      border: 1px solid rgba(255, 255, 255, .2);
       color: #fff;
     }
 
     .modal-close {
-      border: 1px solid rgba(255, 255, 255, .35);
+      border: 1px solid rgba(255, 255, 255, .25);
       width: 34px;
       height: 34px;
       border-radius: 10px;
-      background: rgba(255, 255, 255, .16);
+      background: rgba(255, 255, 255, .12);
       color: #fff;
       font-size: 22px;
       line-height: 1;
@@ -386,7 +386,7 @@
     }
 
     .modal-close:hover {
-      background: rgba(255, 255, 255, .24);
+      background: rgba(255, 255, 255, .2);
     }
 
     .modal-body {
@@ -400,17 +400,17 @@
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 12px;
-      border: 1px solid #deebfb;
+      border: 1px solid #d9d9d9;
       border-radius: 16px;
       background: #ffffff;
       padding: 14px;
-      box-shadow: inset 0 0 0 1px #eef4ff;
+      box-shadow: inset 0 0 0 1px #f1f1f1;
     }
 
     .detail-item {
-      border: 1px solid #e7eef9;
+      border: 1px solid #e1e1e1;
       border-radius: 12px;
-      background: #f9fbff;
+      background: #fbfbfb;
       padding: 11px 12px;
     }
 
@@ -423,23 +423,23 @@
       font-size: 10px;
       letter-spacing: .7px;
       text-transform: uppercase;
-      color: #7f93b2;
+      color: #7a7a7a;
       font-weight: 800;
     }
 
     .detail-value {
       margin: 0;
       font-size: 14px;
-      color: #1a3d74;
+      color: #1f1f1f;
       font-weight: 700;
       word-break: break-word;
       line-height: 1.35;
     }
 
     .paper-section {
-      border: 1px solid #d7e4f8;
+      border: 1px solid #dadada;
       border-radius: 16px;
-      background: linear-gradient(180deg, #f9fbff 0%, #f1f6ff 100%);
+      background: linear-gradient(180deg, #fbfbfb 0%, #f3f3f3 100%);
       padding: 14px;
       display: grid;
       gap: 10px;
@@ -458,8 +458,8 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      background: #e8f0ff;
-      color: #1f4f95;
+      background: #ececec;
+      color: #1f1f1f;
       flex: 0 0 auto;
     }
 
@@ -476,14 +476,14 @@
     .paper-title {
       margin: 0;
       font-size: 14px;
-      color: #183d7e;
+      color: #1f1f1f;
       font-weight: 800;
     }
 
     .paper-subtitle {
       margin: 2px 0 0;
       font-size: 12px;
-      color: #6f84a6;
+      color: #7a7a7a;
       font-weight: 600;
     }
 
@@ -492,7 +492,7 @@
       gap: 10px;
       align-items: flex-start;
       justify-content: space-between;
-      border: 1px solid #d9e7fb;
+      border: 1px solid #d9d9d9;
       border-radius: 12px;
       background: #fff;
       padding: 10px;
@@ -509,7 +509,7 @@
       margin: 0;
       font-size: 13px;
       font-weight: 800;
-      color: #1b3f75;
+      color: #1f1f1f;
       word-break: break-word;
       line-height: 1.35;
     }
@@ -528,9 +528,9 @@
       padding: 4px 8px;
       font-size: 11px;
       font-weight: 700;
-      color: #2f4f82;
-      background: #eef3fc;
-      border: 1px solid #d9e4f4;
+      color: #2a2a2a;
+      background: #f1f1f1;
+      border: 1px solid #dddddd;
     }
 
     .paper-details-grid {
@@ -544,13 +544,13 @@
       gap: 2px;
       font-size: 12px;
       padding: 8px;
-      border: 1px solid #e8eef8;
+      border: 1px solid #e3e3e3;
       border-radius: 10px;
-      background: #fafcff;
+      background: #fcfcfc;
     }
 
     .paper-row span:first-child {
-      color: #6f84a6;
+      color: #757575;
       font-weight: 700;
       font-size: 10px;
       letter-spacing: .45px;
@@ -558,7 +558,7 @@
     }
 
     .paper-row span:last-child {
-      color: #173b72;
+      color: #1f1f1f;
       font-weight: 700;
       word-break: break-word;
     }
@@ -567,7 +567,7 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      background: #1e4f95;
+      background: #111111;
       color: #fff;
       border-radius: 10px;
       padding: 10px 12px;
@@ -575,45 +575,45 @@
       font-size: 12px;
       font-weight: 800;
       white-space: nowrap;
-      border: 1px solid #184587;
+      border: 1px solid #222222;
       align-self: center;
     }
 
     .download-btn:hover {
-      background: #1a4482;
+      background: #2a2a2a;
     }
 
     .paper-empty {
-      border: 1px dashed #cddcef;
+      border: 1px dashed #bfbfbf;
       border-radius: 12px;
       background: #fff;
-      color: #6d83a5;
+      color: #666666;
       padding: 14px;
       font-size: 13px;
       font-weight: 600;
     }
 
     .review-actions {
-      border: 1px solid #dce8fb;
+      border: 1px solid #dcdcdc;
       border-radius: 16px;
       background: #ffffff;
       padding: 14px;
       display: grid;
       gap: 10px;
-      box-shadow: inset 0 0 0 1px #eef4ff;
+      box-shadow: inset 0 0 0 1px #f2f2f2;
     }
 
     .review-actions-title {
       margin: 0;
       font-size: 13px;
-      color: #173c74;
+      color: #1f1f1f;
       font-weight: 800;
     }
 
     .review-actions-note {
       margin: 0;
       font-size: 12px;
-      color: #6e84a6;
+      color: #707070;
       line-height: 1.45;
       font-weight: 600;
     }

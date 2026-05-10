@@ -10,19 +10,24 @@
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --blue-900: #183d7e;
-      --blue-800: #224381;
-      --blue-700: #2f5b8f;
-      --gold: #f5c36c;
-      --gold-soft: #f2d3a8;
-      --ink: #12356b;
-      --bg: #f2f3f8;
+      --black-900: #101010;
+      --black-800: #1b1b1b;
+      --black-700: #2a2a2a;
+      --black-600: #3a3a3a;
+      --blue-500: #5f7ea8;
+      --blue-400: #7f9bc0;
+      --gold-500: #d6b06e;
+      --gold-300: #ead4aa;
+      --gray-200: #e7e7e7;
+      --gray-100: #f4f4f4;
+      --ink: #111111;
+      --bg: #f3f3f3;
       --card: #ffffff;
-      --line: #23457e;
-      --text: #1a3462;
-      --muted: #6f7f9f;
+      --line: #2b2b2b;
+      --text: #1f1f1f;
+      --muted: #666666;
       --radius: 14px;
-      --shadow: 7px 7px 0 0 #1f3f79;
+      --shadow: 7px 7px 0 0 rgba(0, 0, 0, .08);
     }
 
     * {
@@ -43,8 +48,8 @@
     }
 
     .sidebar {
-      border-right: 1px solid #e3e5ef;
-      background: #f6f7fb;
+      border-right: 1px solid #2a2a2a;
+      background: #111111;
       padding: 22px 16px;
       display: flex;
       flex-direction: column;
@@ -53,7 +58,7 @@
 
     .brand {
       font-weight: 800;
-      color: var(--ink);
+      color: #ffffff;
       font-size: 28px;
       line-height: 1;
       letter-spacing: .4px;
@@ -64,7 +69,7 @@
       display: inline-block;
       font-size: 11px;
       font-weight: 700;
-      background: #112f67;
+      background: #2b2b2b;
       color: #fff;
       border-radius: 4px;
       padding: 4px 8px;
@@ -73,7 +78,7 @@
 
     .menu-title {
       margin: 28px 4px 10px;
-      color: #9ca6be;
+      color: #9b9b9b;
       font-size: 12px;
       font-weight: 700;
       letter-spacing: .8px;
@@ -86,7 +91,7 @@
 
     .menu a {
       text-decoration: none;
-      color: #354f80;
+      color: #d9d9d9;
       font-size: 16px;
       font-weight: 700;
       border-radius: 14px;
@@ -106,17 +111,17 @@
     }
 
     .menu a.active {
-      background: var(--gold);
-      border-color: var(--line);
-      color: #16386d;
-      box-shadow: 3px 3px 0 0 #233f74;
+      background: linear-gradient(135deg, #ffffff 0%, #f3f5f8 100%);
+      border-color: #c8d3e2;
+      color: #111111;
+      box-shadow: 3px 3px 0 0 rgba(95, 126, 168, .18);
     }
 
     .logout {
       margin-top: 16px;
       text-decoration: none;
-      color: #ea3640;
-      border: 2px solid #f0b2b5;
+      color: #f2f2f2;
+      border: 2px solid #4a4a4a;
       border-radius: 13px;
       font-size: 14px;
       font-weight: 700;
@@ -124,10 +129,12 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
+      background: linear-gradient(135deg, #151515 0%, #242424 100%);
     }
 
     .content {
       padding: 20px 22px;
+      background: linear-gradient(180deg, #fafafa 0%, #f3f3f3 100%);
     }
 
     .topbar {
@@ -141,7 +148,7 @@
     h1,
     .page-title {
       margin: 0;
-      color: var(--ink);
+      color: #111111;
       font-size: 42px;
       line-height: 1.04;
       font-weight: 800;
@@ -150,16 +157,16 @@
 
     .subtitle {
       margin-top: 6px;
-      color: #7281a0;
+      color: #666666;
       font-size: 16px;
       font-weight: 500;
     }
 
     .scan-btn {
-      border: 3px solid var(--line);
+      border: 3px solid #1d1d1d;
       border-radius: 16px;
-      background: var(--gold);
-      color: var(--ink);
+      background: linear-gradient(135deg, #111111 0%, #262626 100%);
+      color: #ffffff;
       font-weight: 800;
       letter-spacing: .5px;
       font-size: 14px;
@@ -167,7 +174,7 @@
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      box-shadow: 4px 4px 0 0 #213d76;
+      box-shadow: 4px 4px 0 0 rgba(95, 126, 168, .18);
     }
 
     .scan-btn svg {
@@ -187,10 +194,20 @@
 
     .card {
       background: var(--card);
-      border: 4px solid var(--line);
+      border: 1px solid #d8d8d8;
       border-radius: var(--radius);
       box-shadow: var(--shadow);
       padding: 16px 18px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 6px;
+      background: linear-gradient(180deg, var(--blue-500), var(--gold-500));
     }
 
     .stat-card {
@@ -201,26 +218,27 @@
     }
 
     .stat-card.peach {
-      background: #f1d7b2;
+      background: linear-gradient(135deg, #f7f7f7 0%, #edf2f7 100%);
     }
 
     .stat-card.gold {
-      background: var(--gold);
+      background: linear-gradient(135deg, #fff9ee 0%, #f3ead9 100%);
     }
 
     .stat-card.blue {
-      background: #5d7d9a;
+      background: linear-gradient(135deg, #1a1a1a 0%, #262626 100%);
       color: #fff;
     }
 
     .stat-card.white {
-      background: #fff;
+      background: linear-gradient(135deg, #ffffff 0%, #f7f8fa 100%);
     }
 
     .label {
       font-size: 11px;
       font-weight: 700;
       letter-spacing: .7px;
+      color: #656565;
     }
 
     .value {
@@ -233,33 +251,30 @@
     .icon-box {
       width: 50px;
       height: 50px;
-      border: 3px solid var(--line);
+      border: 3px solid rgba(95, 126, 168, .35);
       border-radius: 12px;
       display: grid;
       place-items: center;
-      background: #f6ca82;
+      background: linear-gradient(135deg, #111111 0%, #2b2b2b 100%);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .04);
     }
 
     .stat-card.blue .icon-box {
-      border-color: #23457e;
-      background: #1d3d78;
+      border-color: rgba(255, 255, 255, .18);
+      background: linear-gradient(135deg, #5f7ea8 0%, #334966 100%);
     }
 
     .stat-card.white .icon-box {
-      background: #6a84a0;
+      background: linear-gradient(135deg, #d6b06e 0%, #b89458 100%);
+      border-color: rgba(0, 0, 0, .08);
     }
 
     .icon-box svg {
       width: 21px;
       height: 21px;
-      stroke: #16386d;
+      stroke: #ffffff;
       fill: none;
       stroke-width: 2;
-    }
-
-    .stat-card.white .icon-box svg,
-    .stat-card.blue .icon-box svg {
-      stroke: #fff;
     }
 
     .grid {
@@ -274,7 +289,18 @@
       font-size: 34px;
       font-weight: 800;
       letter-spacing: .3px;
-      color: var(--ink);
+      color: #111111;
+      position: relative;
+    }
+
+    .section-title::after {
+      content: "";
+      display: block;
+      width: 74px;
+      height: 4px;
+      margin-top: 8px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--blue-500), var(--gold-500));
     }
 
     .demographic {
@@ -291,14 +317,14 @@
     .demographic-head {
       display: flex;
       justify-content: space-between;
-      color: var(--ink);
+      color: #111111;
       font-size: 18px;
       font-weight: 700;
     }
 
     .track {
-      background: #f6ecd8;
-      border: 3px solid #23457e;
+      background: #ebeff4;
+      border: 3px solid #1f1f1f;
       border-radius: 999px;
       height: 18px;
       position: relative;
@@ -307,19 +333,19 @@
 
     .fill {
       height: 100%;
-      background: #1f4284;
+      background: linear-gradient(90deg, #1b1b1b 0%, var(--blue-500) 100%);
     }
 
     .fill.gold {
-      background: #f0b95f;
+      background: linear-gradient(90deg, #8c7851 0%, var(--gold-500) 100%);
     }
 
     .fill.gray {
-      background: #6b87a4;
+      background: linear-gradient(90deg, #4d4d4d 0%, #8a8a8a 100%);
     }
 
     .chart-card {
-      background: #f5c36c;
+      background: linear-gradient(180deg, #fbfbfb 0%, #f4f6f9 100%);
     }
 
     .chart-wrap {
@@ -332,7 +358,7 @@
       width: 210px;
       height: 210px;
       border-radius: 50%;
-      background: conic-gradient(#1f4284 75%, #efdec4 0);
+      background: conic-gradient(var(--blue-500) 0 72%, var(--gold-500) 72% 100%);
       position: relative;
       display: grid;
       place-items: center;
@@ -345,15 +371,15 @@
       width: 142px;
       height: 142px;
       border-radius: 50%;
-      background: #f5c36c;
-      border: 8px solid #1f4284;
+      background: #f8fafc;
+      border: 8px solid #111111;
     }
 
     .ring-content {
       position: relative;
       z-index: 1;
       text-align: center;
-      color: #17396f;
+      color: #111111;
     }
 
     .ring-content .num {
@@ -376,13 +402,13 @@
     }
 
     .chip {
-      border: 3px solid #23457e;
+      border: 2px solid #c9d3df;
       border-radius: 12px;
       padding: 7px 12px;
-      background: #fdf7ed;
+      background: linear-gradient(135deg, #ffffff 0%, #f4f7fb 100%);
       font-size: 16px;
       font-weight: 700;
-      color: #17396f;
+      color: #111111;
       display: inline-flex;
       align-items: center;
       gap: 10px;
@@ -392,28 +418,29 @@
       width: 12px;
       height: 12px;
       border-radius: 50%;
-      background: #1f4284;
-      border: 2px solid #2b4064;
+      background: var(--blue-500);
+      border: 2px solid #1b1b1b;
     }
 
     .dot.light {
-      background: #d4dfef;
-      border-color: #8f9cb2;
+      background: var(--gold-500);
+      border-color: #9d8250;
     }
 
     .welcome {
-      background: #1f3f7a;
+      background: linear-gradient(135deg, #111111 0%, #1d2230 65%, #2d3645 100%);
       color: #fff;
       position: relative;
       overflow: hidden;
       min-height: 200px;
+      border: 1px solid #2d3645;
     }
 
     .welcome h3 {
       margin: 0;
       font-size: 38px;
       line-height: 1.1;
-      color: #f6c46c;
+      color: #ffffff;
       font-weight: 800;
     }
 
@@ -423,7 +450,7 @@
       font-size: 26px;
       line-height: 1.55;
       font-weight: 600;
-      border-left: 5px solid #f6c46c;
+      border-left: 5px solid var(--gold-300);
       padding-left: 16px;
       color: #fff;
     }
@@ -442,8 +469,8 @@
       width: 58px;
       height: 58px;
       border-radius: 14px;
-      background: #2f5088;
-      border: 6px solid #466499;
+      background: linear-gradient(135deg, #2b2b2b 0%, #404040 100%);
+      border: 6px solid rgba(255, 255, 255, .08);
       display: block;
     }
 
@@ -561,7 +588,7 @@
     .qr-header h3 {
       margin: 0;
       font-size: 20px;
-      color: var(--blue-900);
+      color: #111111;
       font-weight: 800;
       display: flex;
       gap: 10px;
@@ -572,13 +599,13 @@
       width: 34px;
       height: 34px;
       border-radius: 50%;
-      border: 2px solid #e6eef6;
+      border: 2px solid #d7d7d7;
       display: grid;
       place-items: center;
       background: #fff;
       cursor: pointer;
       font-weight: 800;
-      color: #23457e;
+      color: #111111;
     }
 
     .qr-body {
@@ -586,7 +613,7 @@
       overflow-y: auto;
       flex: 1 1 auto;
       text-align: center;
-      color: #5e738f;
+      color: #666666;
     }
 
     .camera-box {
@@ -594,9 +621,9 @@
       height: 220px;
       margin: 18px auto 12px;
       border-radius: 12px;
-      background: linear-gradient(180deg, #071226 0%, #0f233a 100%);
-      border: 6px solid rgba(35, 69, 126, 0.12);
-      box-shadow: 0 6px 14px rgba(17, 36, 64, 0.18) inset;
+      background: linear-gradient(180deg, #0e0e0e 0%, #202020 100%);
+      border: 6px solid rgba(0, 0, 0, 0.12);
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.18) inset;
       position: relative;
       display: grid;
       place-items: center;
@@ -651,8 +678,8 @@
       justify-content: center;
       padding: 10px 18px;
       border-radius: 999px;
-      background: #f4f6fa;
-      color: #163a70;
+      background: linear-gradient(135deg, #f6f7f9 0%, #e7ebf1 100%);
+      color: #111111;
       font-weight: 700;
     }
 
@@ -666,15 +693,15 @@
     }
 
     .btn-valid {
-      border-color: #bfeeda;
-      background: #f6fffb;
-      color: #0a8a3f;
+      border-color: #1f1f1f;
+      background: #f5f5f5;
+      color: #111111;
     }
 
     .btn-invalid {
-      border-color: #f7c8c8;
-      background: #fff7f7;
-      color: #d64545;
+      border-color: #5b5b5b;
+      background: #e9e9e9;
+      color: #222222;
     }
   </style>
 </head>
@@ -879,7 +906,7 @@
   <div id="qr-overlay" class="qr-overlay" aria-hidden="true">
     <div class="qr-modal" role="dialog" aria-modal="true" aria-labelledby="qr-title">
       <div class="qr-header">
-        <h3 id="qr-title"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#23457e" stroke-width="2">
+        <h3 id="qr-title"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2">
             <rect x="3" y="3" width="6" height="6" rx="1"></rect>
             <rect x="15" y="3" width="6" height="6" rx="1"></rect>
             <rect x="3" y="15" width="6" height="6" rx="1"></rect>
@@ -888,7 +915,7 @@
       </div>
 
       <div class="qr-body">
-        <p style="margin:0 0 12px; color:#6f839e;">Position the participant's QR code within the frame to scan.</p>
+        <p style="margin:0 0 12px; color:#666666;">Position the participant's QR code within the frame to scan.</p>
 
         <div class="camera-box" aria-hidden="true">
           <div class="camera-inner">
