@@ -50,12 +50,13 @@ class Event extends Model
     }
 
     $relativePath = ltrim($bannerImage, '/');
-    $relativePath = preg_replace('#^storage/#', '', $relativePath) ?? $relativePath;
-    $relativePath = preg_replace('#^public/#', '', $relativePath) ?? $relativePath;
+    $relativePath = preg_replace('#^(storage|public)/#', '', $relativePath) ?? $relativePath;
 
-    return Storage::disk('public')->exists($relativePath)
-      ? asset('storage/' . ltrim($relativePath, '/'))
-      : null;
+    if ($relativePath === '') {
+      return null;
+    }
+
+    return asset('storage/' . ltrim($relativePath, '/'));
   }
 
   public function registrations(): HasMany

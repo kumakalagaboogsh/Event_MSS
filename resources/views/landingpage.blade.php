@@ -175,7 +175,11 @@ $regions = [
             @forelse ($events as $event)
             <article class="event-card" data-id="{{ $event['id'] }}" data-type="{{ $event['type'] }}" data-month="{{ $event['month'] }}" data-year="{{ $event['year'] }}">
               <div class="event-media">
+                @if ($event['image'])
                 <img src="{{ $event['image'] }}" alt="{{ $event['title'] }}">
+                @else
+                <div class="event-media-placeholder" aria-hidden="true"></div>
+                @endif
                 <span class="badge {{ $event['type'] === 'Conference Event' ? 'conference' : '' }}">{{ $event['type'] }}</span>
               </div>
               <div class="event-body">
@@ -439,9 +443,12 @@ $regions = [
     function renderFormStep() {
       const showUpload = selectedEvent.type === 'Conference Event';
       const attendanceFormat = escapeHtml(getAttendanceFormat(selectedEvent));
+      const eventMediaMarkup = selectedEvent.image
+        ? `<img src="${escapeHtml(selectedEvent.image)}" alt="${escapeHtml(selectedEvent.title)}">`
+        : '<div class="event-head-placeholder" aria-hidden="true"></div>';
       modalContent.innerHTML = `
                 <div class="event-head">
-                    <img src="${selectedEvent.image}" alt="${selectedEvent.title}">
+                    ${eventMediaMarkup}
                     <div class="event-overlay">
                         <div>
                             <span class="badge ${selectedEvent.type === 'Conference Event' ? 'conference' : ''}">${selectedEvent.type}</span>

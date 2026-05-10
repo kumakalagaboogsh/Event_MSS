@@ -285,15 +285,15 @@
     }
 
     .event-image.one {
-      background-image: linear-gradient(160deg, rgba(27, 42, 77, .2), rgba(16, 32, 61, .45)), url('https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1200&q=60');
+      background-image: linear-gradient(160deg, rgba(27, 42, 77, .78), rgba(16, 32, 61, .92)), linear-gradient(135deg, #304f83, #1d3764);
     }
 
     .event-image.two {
-      background-image: linear-gradient(160deg, rgba(15, 25, 47, .25), rgba(13, 27, 59, .48)), url('https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=1200&q=60');
+      background-image: linear-gradient(160deg, rgba(15, 25, 47, .8), rgba(13, 27, 59, .94)), linear-gradient(135deg, #445f90, #23395f);
     }
 
     .event-image.three {
-      background-image: linear-gradient(160deg, rgba(18, 37, 73, .2), rgba(13, 31, 65, .42)), url('https://images.unsplash.com/photo-1517457373958-b7bdd4587205?auto=format&fit=crop&w=1200&q=60');
+      background-image: linear-gradient(160deg, rgba(18, 37, 73, .8), rgba(13, 31, 65, .94)), linear-gradient(135deg, #5873a1, #243f6e);
     }
 
     .badge {
@@ -547,6 +547,24 @@
       flex-shrink: 0;
       border: 1px solid #d9e2f1;
       display: block;
+    }
+
+    .list-thumb-placeholder {
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    .list-thumb-placeholder.one {
+      background-image: linear-gradient(160deg, rgba(27, 42, 77, .82), rgba(16, 32, 61, .96)), linear-gradient(135deg, #304f83, #1d3764);
+    }
+
+    .list-thumb-placeholder.two {
+      background-image: linear-gradient(160deg, rgba(15, 25, 47, .82), rgba(13, 27, 59, .96)), linear-gradient(135deg, #445f90, #23395f);
+    }
+
+    .list-thumb-placeholder.three {
+      background-image: linear-gradient(160deg, rgba(18, 37, 73, .82), rgba(13, 31, 65, .96)), linear-gradient(135deg, #5873a1, #243f6e);
     }
 
     .list-event-title {
@@ -1140,8 +1158,6 @@
         $statusLabel = $isArchived ? 'Archived' : ($isActive ? 'Active' : 'Ended');
         $statusClass = $isArchived ? 'archived' : ($isActive ? 'active' : 'ended');
         $bannerUrl = $event->banner_url;
-        $listThumbnailUrl = $bannerUrl
-        ?: 'https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=640&q=60';
         $eventType = (string) $event->event_type === 'Conference' ? 'Conference' : 'School Event';
         $descriptionText = trim((string) ($event->description ?? ''));
         $shortDescription = $descriptionText !== ''
@@ -1239,7 +1255,11 @@
 
           <div class="event-list-row">
             <div class="list-col list-event-info">
-              <img class="list-thumb" src="{{ $listThumbnailUrl }}" alt="{{ $event->event_name }}">
+              @if ($bannerUrl)
+              <img class="list-thumb" src="{{ $bannerUrl }}" alt="{{ $event->event_name }}">
+              @else
+              <div class="list-thumb list-thumb-placeholder {{ $imageClass }}" aria-hidden="true"></div>
+              @endif
               <h3 class="list-event-title">{{ $event->event_name }}</h3>
             </div>
 

@@ -43,8 +43,7 @@ class EventController extends Controller
           'attendance_format' => $event->attendance_format ?: 'Not Specified',
           'description' => $event->description ?: 'No description available.',
           'status' => $eventEndDate->copy()->endOfDay()->isPast() ? 'ended' : 'active',
-          'image' => $event->banner_url
-            ?: 'https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=1200&q=60',
+          'image' => $event->banner_url,
         ];
       })
       ->values();
