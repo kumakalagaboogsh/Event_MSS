@@ -251,6 +251,11 @@
     }
 
     .read-link {
+      appearance: none;
+      background: transparent;
+      border: 0;
+      padding: 0;
+      cursor: pointer;
       color: #17396f;
       font-size: 12px;
       font-weight: 800;
@@ -259,9 +264,251 @@
       text-decoration: underline;
     }
 
+    .review-modal {
+      position: fixed;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      background: rgba(11, 24, 48, .56);
+      backdrop-filter: blur(5px);
+      z-index: 1000;
+    }
+
+    .review-modal.open {
+      display: flex;
+      animation: fadeIn .18s ease-out;
+    }
+
+    .review-modal-card {
+      width: min(860px, 100%);
+      max-height: min(88vh, 980px);
+      overflow: hidden;
+      border-radius: 16px;
+      background: #fff;
+      border: 2px solid #e2e6ee;
+      box-shadow: 0 24px 80px rgba(9, 22, 46, .28);
+      display: grid;
+      grid-template-rows: auto 1fr;
+      transform: translateY(10px) scale(.985);
+      opacity: 0;
+      transition: transform .2s ease, opacity .2s ease;
+    }
+
+    .review-modal.open .review-modal-card {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+    }
+
+    .review-modal-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 18px;
+      background: linear-gradient(135deg, #1f4a89, #18386d);
+      color: #fff;
+    }
+
+    .review-modal-kicker {
+      margin: 0 0 4px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      opacity: .82;
+    }
+
+    .review-modal-title {
+      margin: 0;
+      font-size: 22px;
+      line-height: 1.2;
+      font-weight: 800;
+    }
+
+    .review-modal-close {
+      appearance: none;
+      border: 0;
+      background: rgba(255, 255, 255, .14);
+      color: #fff;
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      font-size: 24px;
+      line-height: 1;
+      cursor: pointer;
+      flex: 0 0 auto;
+    }
+
+    .review-modal-body {
+      overflow: auto;
+      padding: 16px;
+      background: #f7f9fc;
+    }
+
+    .review-modal-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 220px;
+      gap: 12px;
+      align-items: start;
+    }
+
+    .review-modal-panel,
+    .review-modal-rating {
+      background: #fff;
+      border: 2px solid #e4e8f1;
+      border-radius: 16px;
+      box-shadow: 0 1px 4px rgba(15, 39, 80, .05);
+    }
+
+    .review-modal-panel {
+      padding: 14px;
+    }
+
+    .review-summary {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .review-summary-chip {
+      border: 1px solid #e5e9f1;
+      border-radius: 999px;
+      background: #f8fbff;
+      color: #16386d;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 7px 10px;
+      line-height: 1;
+    }
+
+    .review-modal-rating {
+      padding: 14px;
+      background: linear-gradient(180deg, #f7c95f, #f2b94d);
+      border-color: #b9841c;
+      box-shadow: 4px 4px 0 0 #23457e;
+    }
+
+    .review-modal-rating .rating-value {
+      margin: 0;
+      font-size: 34px;
+      line-height: 1;
+      font-weight: 800;
+      color: #17396f;
+    }
+
+    .rating-stars {
+      display: inline-flex;
+      gap: 4px;
+      margin-top: 10px;
+      font-size: 18px;
+      line-height: 1;
+      color: rgba(23, 57, 111, .28);
+    }
+
+    .rating-star.filled {
+      color: #17396f;
+    }
+
+    .review-modal-loading,
+    .review-modal-empty {
+      padding: 28px 16px;
+      text-align: center;
+      color: #17396f;
+      font-weight: 700;
+    }
+
+    .review-meta-grid {
+      display: grid;
+      gap: 10px;
+    }
+
+    .review-meta-item {
+      border: 1px solid #e5e9f1;
+      border-radius: 14px;
+      padding: 10px 12px;
+      background: #fafcff;
+    }
+
+    .review-meta-label {
+      margin: 0 0 4px;
+      color: #6e7f9c;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .8px;
+      text-transform: uppercase;
+    }
+
+    .review-meta-value {
+      margin: 0;
+      color: #16386d;
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.5;
+      word-break: break-word;
+    }
+
+    .review-comment {
+      margin-top: 12px;
+      border-top: 1px solid #edf0f6;
+      padding-top: 12px;
+    }
+
+    .review-comment-text {
+      margin: 0;
+      white-space: pre-wrap;
+      color: #4c6387;
+      line-height: 1.7;
+      font-size: 14px;
+    }
+
+    .review-additional {
+      margin-top: 12px;
+      border-top: 1px solid #edf0f6;
+      padding-top: 12px;
+    }
+
+    .review-additional-list {
+      margin: 0;
+      padding-left: 18px;
+      color: #4c6387;
+      line-height: 1.7;
+      font-size: 14px;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
     @media (max-width: 1300px) {
       .cards {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 920px) {
+      .review-modal {
+        padding: 10px;
+      }
+
+      .review-modal-card {
+        width: min(100%, 860px);
+        max-height: 92vh;
+      }
+
+      .review-modal-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .review-modal-rating {
+        box-shadow: 0 1px 4px rgba(15, 39, 80, .05);
+      }
+
+      .review-modal-title {
+        font-size: 20px;
       }
     }
 
@@ -392,7 +639,14 @@
             <p class="quote">"{{ $evaluation['comment_preview'] }}"</p>
 
             <div class="card-foot">
-              <a href="#" class="read-link" title="{{ $evaluation['comment_full'] !== '' ? $evaluation['comment_full'] : 'No comment provided.' }}">Read Full Review →</a>
+              <button
+                type="button"
+                class="read-link"
+                data-evaluation-id="{{ $evaluation['id'] }}"
+                data-evaluation-url="{{ route('admin.evaluations.show', ['evaluationId' => $evaluation['id']]) }}"
+                title="Open the full review for {{ $evaluation['reviewer_name'] }}">
+                Read Full Review →
+              </button>
             </div>
           </article>
         @empty
@@ -406,6 +660,163 @@
       </section>
     </main>
   </div>
+
+  <div class="review-modal" id="reviewModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="reviewModalTitle">
+    <div class="review-modal-card">
+      <div class="review-modal-head">
+        <div>
+          <p class="review-modal-kicker" id="reviewModalKicker">Full Review</p>
+          <h2 class="review-modal-title" id="reviewModalTitle">Loading review...</h2>
+        </div>
+        <button type="button" class="review-modal-close" id="reviewModalClose" aria-label="Close review">×</button>
+      </div>
+      <div class="review-modal-body" id="reviewModalBody">
+        <div class="review-modal-loading">Select a review to view the full details.</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const modal = document.getElementById('reviewModal');
+      const modalBody = document.getElementById('reviewModalBody');
+      const modalTitle = document.getElementById('reviewModalTitle');
+      const modalKicker = document.getElementById('reviewModalKicker');
+      const closeButton = document.getElementById('reviewModalClose');
+
+      if (!modal || !modalBody || !modalTitle || !closeButton) {
+        return;
+      }
+
+      const escapeHtml = (value) => String(value ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+
+      const renderLoading = (message) => {
+        modalTitle.textContent = 'Loading review...';
+        modalBody.innerHTML = `<div class="review-modal-loading">${escapeHtml(message)}</div>`;
+      };
+
+      const renderError = (message) => {
+        modalTitle.textContent = 'Review not found';
+        modalBody.innerHTML = `<div class="review-modal-empty">${escapeHtml(message)}</div>`;
+      };
+
+      const renderReview = (evaluation) => {
+        const additionalAnswers = Array.isArray(evaluation.additional_answers) ? evaluation.additional_answers : [];
+        const hasAdditionalAnswers = additionalAnswers.length > 0;
+        const scoreValue = Number(evaluation.score_raw ?? evaluation.score ?? 0);
+        const filledStars = Math.max(0, Math.min(5, Math.round(scoreValue)));
+        const ratingStars = Array.from({ length: 5 }, (_, index) => `<span class="rating-star ${index < filledStars ? 'filled' : ''}">★</span>`).join('');
+        modalKicker.textContent = `Evaluation #${evaluation.id}`;
+        modalTitle.textContent = evaluation.participant_name || 'Full Review';
+        modalBody.innerHTML = `
+          <div class="review-modal-grid">
+            <div class="review-modal-panel">
+              <div class="review-summary">
+                <span class="review-summary-chip">Event: ${escapeHtml(evaluation.event_name || 'Unknown Event')}</span>
+                <span class="review-summary-chip">Date: ${escapeHtml(evaluation.evaluated_at || 'Not available')}</span>
+                <span class="review-summary-chip">Role: ${escapeHtml(evaluation.participant_role ? evaluation.participant_role.replace(/\b\w/g, (m) => m.toUpperCase()) : 'Not specified')}</span>
+                <span class="review-summary-chip">Reviewer: ${escapeHtml(evaluation.reviewer_name || 'Unknown Reviewer')}</span>
+              </div>
+
+              <div class="review-meta-grid">
+                <div class="review-meta-item">
+                  <p class="review-meta-label">Participant Email</p>
+                  <p class="review-meta-value">${escapeHtml(evaluation.participant_email || 'Email not available')}</p>
+                </div>
+                <div class="review-meta-item">
+                  <p class="review-meta-label">Paper</p>
+                  <p class="review-meta-value">${escapeHtml(evaluation.paper_title || 'No paper title available')}</p>
+                  <p class="review-meta-value" style="color:#6e7f9c; font-weight:600;">${escapeHtml(evaluation.paper_status ? evaluation.paper_status.replace(/\b\w/g, (m) => m.toUpperCase()) : 'Status not available')}</p>
+                </div>
+              </div>
+
+              <div class="review-comment">
+                <p class="review-meta-label">Participant Comment / Feedback</p>
+                <p class="review-comment-text">${escapeHtml(evaluation.comment || 'No comment provided.')}</p>
+              </div>
+
+              ${hasAdditionalAnswers ? `
+              <div class="review-additional">
+                <p class="review-meta-label">Other Evaluation Answers</p>
+                <ul class="review-additional-list">${additionalAnswers.map((answer) => `<li>${escapeHtml(answer)}</li>`).join('')}</ul>
+              </div>
+              ` : ''}
+            </div>
+
+            <aside class="review-modal-rating">
+              <p class="review-meta-label" style="color: rgba(23, 57, 111, .82);">Rating Score</p>
+              <p class="rating-value">${escapeHtml(evaluation.score || '0')}</p>
+              <div class="rating-stars" aria-label="Star rating">${ratingStars}</div>
+            </aside>
+          </div>
+        `;
+      };
+
+      const openModal = () => {
+        modal.classList.add('open');
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+      };
+
+      const closeModal = () => {
+        modal.classList.remove('open');
+        modal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+      };
+
+      document.querySelectorAll('.read-link[data-evaluation-url]').forEach((button) => {
+        button.addEventListener('click', async () => {
+          const evaluationUrl = button.getAttribute('data-evaluation-url');
+          if (!evaluationUrl) {
+            renderError('Review not found.');
+            openModal();
+            return;
+          }
+
+          renderLoading('Loading the selected participant review...');
+          openModal();
+
+          try {
+            const response = await fetch(evaluationUrl, {
+              headers: {
+                'Accept': 'application/json',
+                'X-Requested-With': 'XMLHttpRequest',
+              },
+            });
+
+            const payload = await response.json().catch(() => ({}));
+
+            if (!response.ok || !payload.evaluation) {
+              renderError(payload.message || 'Review not found.');
+              return;
+            }
+
+            renderReview(payload.evaluation);
+          } catch (error) {
+            renderError('Review not found.');
+          }
+        });
+      });
+
+      closeButton.addEventListener('click', closeModal);
+      modal.addEventListener('click', (event) => {
+        if (event.target === modal) {
+          closeModal();
+        }
+      });
+
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && modal.classList.contains('open')) {
+          closeModal();
+        }
+      });
+    })();
+  </script>
 </body>
 
 </html>

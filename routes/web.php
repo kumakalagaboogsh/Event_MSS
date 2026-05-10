@@ -57,6 +57,9 @@ Route::middleware('auth')->group(function () {
   Route::get('/admin/evaluations', [AdminEvaluationsController::class, 'index'])
     ->name('admin.evaluations');
 
+  Route::get('/admin/evaluations/{evaluationId}', [AdminEvaluationsController::class, 'show'])
+    ->name('admin.evaluations.show');
+
   Route::post('/admin/attendance/validate-qr', [QrAttendanceController::class, 'validateAndCheckIn'])
     ->name('admin.attendance.validate-qr');
 

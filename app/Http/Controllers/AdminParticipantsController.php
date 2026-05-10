@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Mail\DigitalPassPreviewMail;
 use App\Mail\RegistrationRejectedMail;
+use App\Models\Event;
 use App\Models\Paper;
 use App\Models\Registration;
 use App\Models\RegistrationVerificationCode;
@@ -86,6 +87,7 @@ class AdminParticipantsController extends Controller
 
         return [
           'registration_id' => (int) $registration->registration_id,
+          'event_id' => (int) $registration->event_id,
           'registration_status' => (string) $registration->status,
           'name' => trim(($registration->user->firstname ?? '') . ' ' . ($registration->user->lastname ?? '')),
           'email' => (string) ($registration->user->email ?? ''),
@@ -101,8 +103,19 @@ class AdminParticipantsController extends Controller
         ];
       });
 
+    $events = Event::query()
+      ->orderBy('event_name')
+      ->get(['event_id', 'event_name'])
+      ->map(function (Event $event): array {
+        return [
+          'id' => (int) $event->event_id,
+          'name' => (string) $event->event_name,
+        ];
+      });
+
     return view('admin.participants', [
       'participants' => $participants,
+      'events' => $events,
     ]);
   }
 

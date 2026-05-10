@@ -832,8 +832,11 @@
             </svg>
             All Registrations
           </h2>
-          <select class="toolbar-select" aria-label="Filter by event">
-            <option>All Events</option>
+          <select class="toolbar-select" id="eventFilter" aria-label="Filter by event">
+            <option value="all">All Events</option>
+            @foreach (($events ?? []) as $event)
+              <option value="{{ $event['id'] }}">{{ $event['name'] }}</option>
+            @endforeach
           </select>
         </div>
 
@@ -849,7 +852,7 @@
             </thead>
             <tbody>
               @forelse ($participants as $participant)
-                <tr>
+                <tr data-event-id="{{ $participant['event_id'] }}">
                   <td>
                     <div class="name">{{ $participant['name'] }}</div>
                     <div class="email">{{ $participant['email'] }}</div>
@@ -865,6 +868,13 @@
                   </td>
                 </tr>
               @endforelse
+              @if (($participants ?? collect())->isNotEmpty())
+                <tr id="participantsFilterEmpty" style="display:none;">
+                  <td colspan="4">
+                    <div class="email" style="padding: 10px 0; text-align: center;">No participants found for this event.</div>
+                  </td>
+                </tr>
+              @endif
             </tbody>
           </table>
         </div>
@@ -1004,6 +1014,9 @@
       const approveApplicationForm = document.getElementById('approveApplicationForm');
       const rejectApplicationBtn = document.getElementById('rejectApplicationBtn');
       const approveApplicationBtn = document.getElementById('approveApplicationBtn');
+      const eventFilter = document.getElementById('eventFilter');
+      const filterEmptyRow = document.getElementById('participantsFilterEmpty');
+      const participantTableRows = Array.from(document.querySelectorAll('tbody tr[data-event-id]'));
 
       function normalizeText(value, fallback = 'Not provided') {
         const text = String(value ?? '').trim();
@@ -1098,9 +1111,35 @@
         modal.setAttribute('aria-hidden', 'true');
       }
 
+      function applyEventFilter() {
+        if (!eventFilter) {
+          return;
+        }
+
+        const selectedEventId = eventFilter.value;
+        let visibleCount = 0;
+
+        participantTableRows.forEach((row) => {
+          const shouldShow = selectedEventId === 'all' || row.dataset.eventId === selectedEventId;
+          row.style.display = shouldShow ? '' : 'none';
+          if (shouldShow) {
+            visibleCount += 1;
+          }
+        });
+
+        if (filterEmptyRow) {
+          filterEmptyRow.style.display = visibleCount === 0 ? '' : 'none';
+        }
+      }
+
       detailsButtons.forEach(button => {
         button.addEventListener('click', () => openDetails(button.dataset.registrationId));
       });
+
+      if (eventFilter) {
+        eventFilter.addEventListener('change', applyEventFilter);
+        applyEventFilter();
+      }
 
       rejectApplicationForm.addEventListener('submit', (event) => {
         const shouldProceed = window.confirm('Reject this application? This will mark the registration as rejected.');
